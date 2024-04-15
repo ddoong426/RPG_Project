@@ -7,10 +7,7 @@ public class Entity : MonoBehaviour
     [Header("Status")]
     public int HP;
     public int AttackPower;
-    public float AttackRange;
-    public float ViewRange;
 
-    public Rigidbody rigid;
     public Animator animator;
 
     protected virtual void Awake()
@@ -30,7 +27,6 @@ public class Entity : MonoBehaviour
 
     public virtual void OnLoadComponents()
     {
-        rigid = GetComponent<Rigidbody>();
         animator = GetComponent<Animator>();
     }
 }

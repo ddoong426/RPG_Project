@@ -84,6 +84,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 4491174867705238494}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a9fd918afddc440458aa0c9f939f5365,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2934645827231584804}
   m_SourcePrefab: {fileID: 100100000, guid: a9fd918afddc440458aa0c9f939f5365, type: 3}
 --- !u!1 &3398862882937795465 stripped
 GameObject:
@@ -131,7 +135,7 @@ NavMeshAgent:
   m_Speed: 1
   m_Acceleration: 8
   avoidancePriority: 50
-  m_AngularSpeed: 120
+  m_AngularSpeed: 700
   m_StoppingDistance: 0
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
@@ -155,9 +159,42 @@ MonoBehaviour:
   HP: 0
   AttackPower: 0
   AttackRange: 0
+  ViewRange: 0
   rigid: {fileID: 0}
   animator: {fileID: 0}
-  idleTime: 0
-  moveTime: 0
+  idleTime: 1
+  moveTime: 1
   chaseSpeed: 0
+  agent: {fileID: 0}
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 128
+  target: {fileID: 0}
+  wayPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  targetWayPoint: {fileID: 0}
   zombieData: {fileID: 11400000, guid: 20dd2571c60eb6548a5527ba68417334, type: 2}
+--- !u!114 &2934645827231584804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3398862882937795465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fc58cc7577522c4a92cf10449451bff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  viewRange: 5
+  viewAngle: 90
+  targetMask:
+    serializedVersion: 2
+    m_Bits: 0
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
+  findDelay: 0.2
