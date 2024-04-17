@@ -25,7 +25,7 @@ public class EnemyState
 
     public virtual void Enter()
     {
-        enemyBase.animator.CrossFade(animName, 0.2f);
+        enemyBase.anim.CrossFade(animName, 0.2f);
     }
 
     public virtual void Exit()

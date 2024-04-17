@@ -38,7 +38,7 @@ public class FieldOfView : MonoBehaviour
     {
         viewRange = enemy.ViewRange;
 
-        StartCoroutine(FindTargetsWithDelay(findDelay));
+       StartCoroutine(FindTargetsWithDelay(findDelay));
     }
 
     IEnumerator FindTargetsWithDelay(float delay)
@@ -49,7 +49,7 @@ public class FieldOfView : MonoBehaviour
             FindVisibleTargets();
         }
     }
-
+    
     /// <summary>
     /// 시야 각도 내에 있는 객체를 거리로 비교하여 최소 거리의 객체를 반환한다.
     /// </summary>
@@ -61,24 +61,25 @@ public class FieldOfView : MonoBehaviour
 
         Collider[] targetsInViewRadius = Physics.OverlapSphere(transform.position, viewRange, targetMask);
     
-        for (int i = 0; i <targetsInViewRadius.Length; i++)
+        for (int i = 0; i < targetsInViewRadius.Length; i++)
         {
             // 범위 안에 있는 랜덤한 타켓 하나를 지정
             Transform target = targetsInViewRadius[i].transform;
         
             // 타겟과의 방향을 구한다
             Vector3 dirToTarget = (target.position - transform.position).normalized;
-        
+
             if (Vector3.Angle(transform.forward, dirToTarget) < viewAngle / 2)
             {
                 float dstToTarget = Vector3.Distance(transform.position, target.position);
 
                 // 방해물이 없을 경우
-                if(!Physics.Raycast(transform.position, dirToTarget,dstToTarget,obstacleMask))
+                if(!Physics.Raycast (transform.position, dirToTarget, dstToTarget, obstacleMask))
                 {
                     visibleTargets.Add(target);
 
-                    if(nearestTarget == null || distanceToTarget > dstToTarget)
+
+                    if (nearestTarget == null || distanceToTarget > dstToTarget)
                     {
                         nearestTarget = target;
                         distanceToTarget = dstToTarget;

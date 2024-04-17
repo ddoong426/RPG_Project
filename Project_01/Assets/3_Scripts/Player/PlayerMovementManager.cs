@@ -54,6 +54,9 @@ namespace CameraSetting
 
         void Update()
         {
+            if (player.isDead)
+                return;
+
             HandleMovement();
             HandleComboAttack();
             HandleActionInput();
@@ -132,9 +135,12 @@ namespace CameraSetting
             }
 
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, smoothRotation);
-            cCon.Move(movement * Time.deltaTime);
-            playerAnimator.SetFloat("moveAmount", moveAmount, 0.1f, Time.deltaTime);
-            // damptime : 1번 째 변수(이전 값), 2번 째 변수(변화 시키고 싶은 값)
+            if (player.canMove)
+            {
+                cCon.Move(movement * Time.deltaTime);
+                playerAnimator.SetFloat("moveAmount", moveAmount, 0.1f, Time.deltaTime);
+            }
+                // damptime : 1번 째 변수(이전 값), 2번 째 변수(변화 시키고 싶은 값)
         }
 
         private void HandleActionInput()
@@ -160,7 +166,7 @@ namespace CameraSetting
 
             if(Input.GetMouseButtonDown(0))
             {
-                player.animator.SetTrigger("doAttack");
+                player.anim.SetTrigger("doAttack");
             }
         }
     } 

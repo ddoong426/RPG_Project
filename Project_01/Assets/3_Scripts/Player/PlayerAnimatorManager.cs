@@ -24,4 +24,19 @@ public class PlayerAnimatorManager : MonoBehaviour
         player.canMove = canMove;
         player.isPerformingAction = isPerfromingAction;
     }
+
+    private void AttackTrigger()
+    {
+        Collider[] colliders = player.menualCollider.GetColliderOjbect();
+
+        foreach (var hit in colliders)
+        {
+            if (hit.GetComponentInParent<Enemy>() != null)
+            {
+                // TakeDamage
+                Enemy enemy = hit.GetComponentInParent<Enemy>();
+                (enemy as Enemy_Zombie).TakeDamage(player.AttackPower, player.transform.position);
+            }
+        }
+    }
 }

@@ -30,6 +30,7 @@ public class ZombieIdleState : EnemyState
         base.Update();
 
         Transform target = enemy.SearchTarget();
+
         if (target)
         {
             if (enemy.IsAvailableAttack)

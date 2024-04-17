@@ -17,6 +17,7 @@ public class Enemy : Entity
     public EnemyStateMachine stateMachine { get; private set; }
     public NavMeshAgent agent;
     public Rigidbody rigid;
+    public EnemyAttackManager attackmanager;
     #endregion
 
     [Header("Search Target")]
@@ -29,11 +30,19 @@ public class Enemy : Entity
     // 탐색할 위치 경로
     [SerializeField] private Transform[] wayPoints;
     [HideInInspector] public Transform targetWayPoint = null;
+
     private int wayPointIndex = 0;
+
+    public NPCBattleUI battleUI;
+
     protected override void Awake()
     {
         base.Awake();
         stateMachine = new EnemyStateMachine();
+
+        battleUI.MinValue = 0;
+        battleUI.MaxValue = HP;
+        battleUI.Value = HP;
     }
 
     protected override void Update()
@@ -48,13 +57,14 @@ public class Enemy : Entity
         rigid = GetComponent<Rigidbody>();
         agent = GetComponent<NavMeshAgent>();
         fov = GetComponent<FieldOfView>();
+        attackmanager = GetComponent<EnemyAttackManager>();
     }
 
     public bool IsAvailableAttack
     {
         get
         {
-            if (target != null)
+            if (!target)
             {
                 return false;
             }
@@ -108,6 +118,11 @@ public class Enemy : Entity
         }
 
         return targetWayPoint;
+    }
+
+    public override void TakeDamage(int damage, Vector3 contactPos, GameObject hitEffectPrefabs = null)
+    {
+        base.TakeDamage(damage, contactPos, hitEffectPrefabs);
     }
 
     private void OnDrawGizmos()

@@ -2,17 +2,23 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Entity : MonoBehaviour
+public class Entity : MonoBehaviour, IDamagable
 {
     [Header("Status")]
     public int HP;
+    public int MAXHP;
+    public int MP;
+    public int MAXMP;
     public int AttackPower;
 
-    public Animator animator;
+    public Animator anim;
+
+    public bool isAlive => HP > 0;
 
     protected virtual void Awake()
     {
         OnLoadComponents();
+        OnInitialize();
     }
 
     protected virtual void Start()
@@ -25,8 +31,21 @@ public class Entity : MonoBehaviour
 
     }
 
+    // 시작할 때 데이터를 초기화 해주는 함수
+    private void OnInitialize()
+    {
+        HP = MAXHP;
+        MP = MAXMP;
+    }
+
     public virtual void OnLoadComponents()
     {
-        animator = GetComponent<Animator>();
+        anim = GetComponent<Animator>();
+    }
+
+    public virtual void TakeDamage(int damage, Vector3 contactPos, GameObject hitEffectPrefabs = null)
+    {
+        Debug.Log($"{damage}만큼 피해를 입었다.");
+        HP -= damage;
     }
 }
